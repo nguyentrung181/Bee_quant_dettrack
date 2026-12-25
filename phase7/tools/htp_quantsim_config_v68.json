@@ -1,0 +1,139 @@
+{
+  "defaults":
+  {
+    "hw_version": "V68",
+    "ops":
+    {
+      "is_output_quantized": "True"
+    },
+    "params":
+    {
+      "is_quantized": "True",
+      "is_symmetric": "True"
+    },
+    "per_channel_quantization": "False",
+    "strict_symmetric": "False",
+    "unsigned_symmetric": "False"
+  },
+
+  "params":
+  {
+    "bias":
+    {
+      "is_quantized": "False"
+    }
+  },
+
+  "op_type":
+  {
+    "Conv":
+    {
+      "per_channel_quantization": "True"
+    },
+    "ConvTranspose":
+    {
+      "per_channel_quantization": "True"
+    },
+    "PRelu":
+    {
+      "per_channel_quantization": "True"
+    },
+    "Cast":
+    {
+      "is_output_quantized": "False"
+    },
+    "ChannelShuffle":
+    {
+      "is_output_quantized": "False"
+    },
+    "RMSNormalization":
+    {
+      "params": {
+        "weight": {
+          "is_symmetric": "False"
+        }
+      }
+    },
+    "Tanh":
+    {
+      "encoding_constraints":
+      {
+        "min": -1.0,
+        "max": 1.0
+      }
+    },
+    "Relu":
+    {
+      "encoding_constraints":
+      {
+        "min": 0.0
+      }
+    },
+    "Sigmoid":
+    {
+      "encoding_constraints":
+      {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    "NonMaxSuppression":
+    {
+      "is_output_quantized": "False"
+    },
+    "LayerNormalization":
+    {
+      "params": {
+        "weight": {
+          "is_symmetric": "False"
+        }
+      }
+    },
+    "BatchNormalization":
+    {
+      "params": {
+        "running_mean": {
+          "is_quantized": "False"
+        },
+        "running_var": {
+          "is_quantized": "False"
+        }
+      }
+    },
+    "InstanceNormalization":
+    {
+      "params": {
+        "weight": {
+          "is_symmetric": "False"
+        }
+      }
+    }
+  },
+
+  "supergroup_pass_list":
+  [
+    "LayerNormalization",
+    "RMSNormalization",
+    "MatmulAdd"
+  ],
+  "supergroups":
+  [
+    {
+      "op_list": ["ConvTranspose", "Relu"]
+    },
+    {
+      "op_list": ["Add", "Relu"]
+    },
+    {
+      "op_list": ["Gemm", "Relu"]
+    }
+  ],
+
+  "model_input":
+  {
+    "is_input_quantized": "True"
+  },
+
+  "model_output":
+  {}
+}

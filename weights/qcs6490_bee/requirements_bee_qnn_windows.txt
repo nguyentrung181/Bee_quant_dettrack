@@ -1,0 +1,13 @@
+# Minimal Windows deps for bee QNN prep/decode/render.
+# Avoids ByteTrack's cython_bbox, which needs MSVC on Windows.
+numpy
+opencv-python
+filterpy
+ipython
+pandas
+psutil
+PyYAML
+requests
+seaborn
+scipy
+tqdm

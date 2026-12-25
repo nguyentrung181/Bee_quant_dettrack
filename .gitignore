@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.venv/
+# third-party repos (clone separately, see README)
+/yolov5/
+/Yolov5_StrongSORT_OSNet/
+/Track_Eval/
+# weights, generated models, data
+*.pt
+*.onnx
+*.dlc
+*.bin
+*.so
+*.raw
+*.mp4
+*.tgz
+*_qnn_libs/
+*_qnn_src/
+phase*/build/
+phase*/runs/
+phase*/data/
+phase*/onnx/
+phase*/logs/
+phase*/results/

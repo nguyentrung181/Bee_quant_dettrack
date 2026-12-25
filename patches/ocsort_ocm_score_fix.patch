@@ -1,0 +1,16 @@
+diff --git a/trackers/ocsort/association.py b/trackers/ocsort/association.py
+index 1507135..26ce771 100644
+--- a/trackers/ocsort/association.py
++++ b/trackers/ocsort/association.py
+@@ -258,7 +258,10 @@ def associate(detections, trackers, iou_threshold, velocities, previous_obs, vdc
+     valid_mask[np.where(previous_obs[:,4]<0)] = 0
+     
+     iou_matrix = iou_batch(detections, trackers)
+-    scores = np.repeat(detections[:,-1][:, np.newaxis], trackers.shape[0], axis=1)
++    # Bee fix 2026-11-10: upstream OC-SORT passes [x1,y1,x2,y2,score] and takes the last column as the score.
++    # This fork passes [x1,y1,x2,y2,score,cls], so [:,-1] was the class (always 0 in our pipelines) and the OCM
++    # direction cost was multiplied by 0, i.e. OCM was silently disabled. Use the score column explicitly.
++    scores = np.repeat(detections[:,4][:, np.newaxis], trackers.shape[0], axis=1)
+     # iou_matrix = iou_matrix * scores # a trick sometiems works, we don't encourage this
+     valid_mask = np.repeat(valid_mask[:, np.newaxis], X.shape[1], axis=1)
+ 
